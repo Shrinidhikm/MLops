@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gaming Chat</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="sidebar">
+      <div class="brand">
+        <h1>GameChat</h1>
+        <p>Team chat for gamers</p>
+      </div>
+      <div class="join-panel" id="joinPanel">
+        <h2>Join a room</h2>
+        <input id="usernameInput" type="text" maxlength="20" placeholder="Your gamer tag" />
+        <input id="roomInput" type="text" maxlength="20" placeholder="Room name (e.g. RaidHub)" />
+        <button id="joinBtn">Join Chat</button>
+      </div>
+      <div class="room-info hidden" id="roomInfo">
+        <h3 id="currentRoom"></h3>
+        <div class="users" id="userList"></div>
+      </div>
+    </div>
+
+    <main class="chat-panel hidden" id="chatPanel">
+      <div class="chat-header">
+        <div>
+          <h2 id="chatRoomTitle"></h2>
+          <p id="chatSubtitle">Ready up and talk strategy.</p>
+        </div>
+        <div class="status" id="typingStatus"></div>
+      </div>
+      <div class="messages" id="messages"></div>
+      <form id="messageForm" class="message-form">
+        <input id="messageInput" autocomplete="off" placeholder="Type a message..." />
+        <button type="submit">Send</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
